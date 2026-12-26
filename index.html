@@ -34,10 +34,16 @@ dialog{background:#22232b;border:1px solid #ffffff20;color:white;border-radius:1
 dialog::backdrop{background:#050609bd}dialog p{color:#e3e3ed;margin:1em 0}h2{margin:0}
 @media(max-width:900px){#grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){main{padding:1em 4vw}#grid{grid-template-columns:1fr;gap:.72em}.hero{padding:1.35em 1em}.hero:before{background:linear-gradient(90deg,#191527f2,transparent)}h1{font-size:1.85em}.row{gap:.5em}header button{font-size:.8em}nav{gap:.45em;font-size:.93em}button{padding:.6em .8em}article a{gap:.45em;padding:1em}strong{font-size:1.24em}.brand{font-size:1.17em}}
+[hidden]{display:none!important}
+#screen:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;background:#101116;z-index:10}
+#screen header{padding:10px 12px;gap:8px}#screen header b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#screen iframe{flex:1;width:100%;border:0;min-height:0}#shelf{overflow:auto;padding:1em 5vw}
+#shelf button{width:100%;white-space:normal;text-align:left;background:#272932;margin:12px 0;border-radius:12px;padding:1.1em}
+#shelf button:hover{color:#ffcc72}
 </style>
 <main>
 <header><div class="brand"><img src="icon.png" alt="">Кинозал</div><div class="row"><time></time><button id="info">Как смотреть</button></div></header>
-<a class="hero" href="https://rutube.ru/feeds/movies-serials/world-screen/">
+<a class="hero" href="#catalog">
 <svg viewBox="0 0 1200 270" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#533265"/><stop offset=".47" stop-color="#eb7666"/><stop offset=".7" stop-color="#ffb965"/><stop offset="1" stop-color="#602c52"/></linearGradient>
@@ -54,29 +60,97 @@ dialog::backdrop{background:#050609bd}dialog p{color:#e3e3ed;margin:1em 0}h2{mar
 <g fill="#19182b"><path d="M0 90l696 63 146 55 95 19-90 9 140 34H0zm1200 39-91 51-53 31 39 5-91 37-54 17h250z"/>
 <use href="#pine" transform="translate(1140 69) scale(2.4)"/><use href="#pine" transform="translate(1180 18) scale(3.2)"/><use href="#pine" transform="translate(1108 126) scale(1.45)"/><use href="#pine" transform="translate(784 126) scale(1.5)"/><use href="#pine" transform="translate(813 152)"/><use href="#pine" transform="translate(1078 166) scale(.8)"/>
 </g></svg>
-<small>RUTUBE · ПОДБОРКА</small><h1>Зарубежное<br>кино и сериалы</h1><span class="cta">▶　Открыть каталог</span>
+<small id="feature">КИНОЗАЛ · ПОДБОРКА</small><h1>Кино<br>на вечер</h1><span class="cta">▶　Открыть каталог</span>
 </a>
 <nav aria-label="Разделы"></nav>
 <div id="grid"></div><p id="empty" hidden>Нажми ☆ на карточке, чтобы сохранить её на этом устройстве.</p>
-<footer>Видео открывается на сайте кинотеатра. Выбирай бесплатные позиции: возможны реклама и ограничения по региону.</footer>
+<footer>Выбирай бесплатные позиции. Возможны реклама, ограничения по региону и запрет встроенного просмотра.</footer>
 <dialog><h2>Как смотреть</h2>
-<p>Выбери каталог, затем фильм или серию. Если сайт просит оплату или карту, вернись назад и выбери другой фильм.</p>
+<p>Выбери каталог, затем фильм или серию. Нажми «Кинозал», чтобы вернуться. Если сервис требует оплату, установку приложения или запрещает просмотр, выбери другой фильм.</p>
 <p>На телевизоре: стрелки и Enter для выбора, мышь для сайтов. В режиме приставки Alt + Home возвращает в «Кинозал», Alt + F4 закрывает окно.</p>
 <p>На Samsung: меню браузера → «Добавить на главный экран». На iPad: Safari → «Поделиться» → «На экран Домой».</p>
 <button id="close">Понятно</button></dialog>
 </main>
+<section id="screen" hidden>
+<header><button id="home">‹ Кинозал</button><b id="heading"></b><button id="back" hidden>Назад</button></header>
+<div id="shelf" hidden></div>
+</section>
 <script>
 const $=s=>document.querySelector(s), grid=$('#grid');
+const android=location.hostname==='appassets.androidplatform.net',lan=location.port==='8787';
 const cards=[
- ['RUTUBE','Фильмы по жанрам','https://rutube.ru/feeds/movies-serials/kino/','Фильмы','#193959','#88cfff'],
+ ['RUTUBE',android?'Фильмы по жанрам':'Фильмы и шоу','https://rutube.ru/feeds/movies-serials/kino/','Фильмы','#193959','#88cfff'],
  ['Смотрим','Российские сериалы','https://smotrim.ru/serials','Сериалы','#422552','#e2aaff'],
  ['Иви','Бесплатное кино','https://www.ivi.ru/collections/besplatnoe-kino','Фильмы','#552237','#ff94b1'],
  ['PREMIER','Бесплатные фильмы, сериалы и шоу','https://premier.one/collections/smotrite-besplatno','Фильмы Сериалы','#433924','#ffd772'],
  ['Мосфильм','Классика кино','https://www.mosfilm.ru/cinema/','Фильмы','#17403d','#82e2c6'],
  ['Смотрим · ТВ','Прямой эфир телеканалов','https://smotrim.ru/live','Эфир','#283567','#acbcff'],
  ['Смотрим','Художественные фильмы','https://smotrim.ru/movie','Фильмы','#422552','#e2aaff'],
- ['RUTUBE','Зарубежное кино и сериалы','https://rutube.ru/feeds/movies-serials/world-screen/','Фильмы Сериалы','#193959','#88cfff']
+ ['RUTUBE',android?'Зарубежное кино и сериалы':'Сериалы и шоу','https://rutube.ru/feeds/movies-serials/world-screen/','Фильмы Сериалы','#193959','#88cfff']
 ];
+if(android||lan){
+ cards.unshift(['Lampa','Поиск фильмов через Acer · дома','/lampa/','Фильмы Сериалы','#604121','#ffcd7d']);
+ $('#feature').textContent='LAMPA · ДОМАШНЯЯ СЕТЬ';
+ $('h1').innerHTML='Фильмы<br>и сериалы';
+}
+const picks=[
+ ['Мосфильм','Бриллиантовая рука','1a7baf7b3eb80925774b0174b1e2c0f9'],
+ ['PREMIER','Разыскивается Дед Мороз','d614d1e38e01a467b570e5e3c071523c'],
+ ['Мосфильм','Иван Васильевич меняет профессию','495d066ddad79728924c601b6dadad9d'],
+ ['PREMIER','Ёлки 12','25a4c2f54c8b0cd7c2a7aa012ac98bab'],
+ ['Мосфильм','Любовь и голуби','68781d890618ea50933ec020fd5060bf'],
+ ['Мосфильм','Операция «Ы» и другие приключения Шурика','e54d88c3a4645cf4109c0ce4e02d012f'],
+ ['PREMIER','Каменская. Перезагрузка · 1 сезон, 8 серия','5015ddcc0d2ab7b32c2696d3cd089e1f',1],
+ ['PREMIER','Адский шеф · 4 сезон, 14 выпуск','48da72d0b6dfe78aaa0736776a0be646',1],
+ ['PREMIER','Богиня рилсов · 1 сезон, 10 выпуск','72a44171ab8f8ef65bb55b2fe032fbf5',1],
+ ['Мосфильм','Кавказская пленница','d248673b3bc922010d44156dfcffae3a']
+];
+const screenBox=$('#screen'),shelf=$('#shelf');
+let panel,player,previous,lastFocus;
+function frame(url,name){
+ const f=document.createElement('iframe');f.title=name;
+ f.sandbox='allow-scripts allow-same-origin allow-forms allow-presentation';
+ f.allow='fullscreen; autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+ f.referrerPolicy='strict-origin-when-cross-origin';f.src=url;screenBox.append(f);return f;
+}
+function play(id,title){
+ if(!/^[a-f0-9]{32}$/.test(id)||player)return;
+ previous=$('#heading').textContent;$('#heading').textContent=title;
+ if(panel)panel.hidden=true;else shelf.hidden=true;
+ $('#back').hidden=false;player=frame('https://rutube.ru/play/embed/'+id+'/',title);
+}
+function stop(){
+ if(!player)return;
+ player.remove();player=null;$('#heading').textContent=previous;
+ if(panel)panel.hidden=false;else shelf.hidden=false;
+ $('#back').hidden=true
+}
+function home(){
+ stop();panel?.remove();panel=null;shelf.replaceChildren();shelf.hidden=true;
+ screenBox.hidden=true;document.body.style.overflow='';$('main').inert=false;lastFocus?.focus()
+}
+$('#back').onclick=stop;$('#home').onclick=home;
+window.addEventListener('message',e=>{
+ if(!panel||e.source!==panel.contentWindow||e.origin!==location.origin)return;
+ if(e.data?.type==='home')home();
+ if(e.data?.type==='play')play(e.data.id,e.data.title)
+});
+function openCard(card){
+ const [name,desc,url]=card;
+ if(android){location.href=url;return}
+ lastFocus=document.activeElement;screenBox.hidden=false;$('main').inert=true;
+ document.body.style.overflow='hidden';$('#heading').textContent=name;$('#home').focus();
+ if(['Иви','Смотрим','Смотрим · ТВ','Lampa'].includes(name)){
+   panel=frame(url==='/lampa/'?'/lampa/?inside=1':url,name);return
+ }
+ shelf.hidden=false;
+ const p=document.createElement('p');p.textContent='Подборка с официальных каналов · плеер RUTUBE';shelf.append(p);
+ for(const [channel,title,id,series] of picks){
+  if(name!=='RUTUBE'&&channel!==name||url.includes('world-screen')&&!series)continue;
+  const b=document.createElement('button');b.textContent='▶　'+title+' · '+channel;b.onclick=()=>play(id,title);shelf.append(b)
+ }
+}
+$('.hero').onclick=e=>{e.preventDefault();openCard(cards[0])};
 let stars=new Set(), section='Все';
 try{stars=new Set(JSON.parse(localStorage.getItem('stars')||'[]'))}catch{}
 function draw(){
@@ -86,7 +160,8 @@ function draw(){
   if(section==='Избранное'?!stars.has(url):section!=='Все'&&!tags.includes(section))continue;
   const el=document.createElement('article');
   el.style.cssText=`--tone:${tone};--ink:${ink}`;
-  el.innerHTML=`<a href="${url}"><strong>${name}</strong><span>${desc} ↗</span></a><button aria-label="Избранное: ${desc}"></button>`;
+  el.innerHTML=`<a href="#catalog"><strong>${name}</strong><span>${desc} ›</span></a><button aria-label="Избранное: ${desc}"></button>`;
+  el.firstChild.onclick=e=>{e.preventDefault();openCard([name,desc,url])};
   const b=el.lastElementChild;
   function update(){b.textContent=stars.has(url)?'★':'☆';b.setAttribute('aria-pressed',stars.has(url))}
   update();b.onclick=()=>{
@@ -106,6 +181,7 @@ const clock=()=>$('time').textContent=new Date().toLocaleTimeString('ru',{hour:'
 clock();setInterval(clock,15000);
 $('#info').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close();
 document.onkeydown=e=>{
+ if(!screenBox.hidden){if(e.key==='Escape')player?stop():home();return}
  if(e.altKey||e.ctrlKey||e.metaKey||$('dialog').open||!e.key.startsWith('Arrow'))return;
  e.preventDefault();
  const cur=document.activeElement;
