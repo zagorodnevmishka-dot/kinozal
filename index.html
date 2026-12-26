@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<meta name="apple-mobile-web-app-title" content="Кинозал">
+<meta name="referrer" content="no-referrer">
+<title>Кинозал</title>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101116;color:#faf8f4;font:clamp(16px,1.3vw,26px)/1.35 system-ui,sans-serif}
+main{max-width:96em;margin:auto;padding:1.4em 5vw 2em}header,nav,.row,button,.brand{display:flex;align-items:center;gap:.6em}
+header,.row{justify-content:space-between}.brand{font-weight:750;font-size:1.38em;letter-spacing:-.04em}
+img{border-radius:25%;width:1.5em}time{font-variant-numeric:tabular-nums;color:#c3c4cc}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:none}
+button{background:#24252c;padding:.6em 1em;border-radius:3em;font-size:.94em;white-space:nowrap}
+:focus-visible{outline:3px solid #ffcc72;outline-offset:4px}button:hover,a:hover{filter:brightness(1.2)}
+.hero{display:block;position:relative;isolation:isolate;border-radius:1.2em;overflow:hidden;background:#272030;padding:2.1em;margin:1.3em 0}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#181625 1%,#191527df 24%,transparent 80%);z-index:-1}
+small{font-size:.77em;letter-spacing:.14em;font-weight:650;color:#ffce84}h1{font-size:2.5em;margin:.22em 0 .58em;letter-spacing:-.045em;line-height:1.1}
+.cta,button[aria-pressed=true]{background:#faf6ed;color:#191a20}.cta{display:inline-block;padding:.65em 1.1em;border-radius:2em;font-size:.94em;font-weight:650}
+nav{flex-wrap:wrap;margin:1.35em 0}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+article{border-radius:1em;background:linear-gradient(120deg,var(--tone),#212229 95%);position:relative;box-shadow:inset 0 0 0 1px #ffffff12}
+article a{display:flex;flex-direction:column;justify-content:space-between;border-radius:inherit;padding:1.25em;gap:1.4em;height:100%}
+article button{position:absolute;right:.7em;top:.7em;padding:0;width:2em;height:2em;justify-content:center;background:#11131a50;font-size:1.15em}
+article button[aria-pressed=true]{color:#ffcf77;background:#11131a80}
+strong{font-size:1.38em;color:var(--ink);letter-spacing:-.04em;padding-right:1.45em}
+article span{color:#e2e1e9;font-size:.92em}footer,p{color:#a7a9b5;font-size:.86em;margin-top:1.5em}
+dialog{background:#22232b;border:1px solid #ffffff20;color:white;border-radius:1em;padding:1.5em;width:min(90%,31em)}
+dialog::backdrop{background:#050609bd}dialog p{color:#e3e3ed;margin:1em 0}h2{margin:0}
+@media(max-width:900px){#grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){main{padding:1em 4vw}#grid{grid-template-columns:1fr;gap:.72em}.hero{padding:1.35em 1em}.hero:before{background:linear-gradient(90deg,#191527f2,transparent)}h1{font-size:1.85em}.row{gap:.5em}header button{font-size:.8em}nav{gap:.45em;font-size:.93em}button{padding:.6em .8em}article a{gap:.45em;padding:1em}strong{font-size:1.24em}.brand{font-size:1.17em}}
+</style>
+<main>
+<header><div class="brand"><img src="icon.png" alt="">Кинозал</div><div class="row"><time></time><button id="info">Как смотреть</button></div></header>
+<a class="hero" href="https://rutube.ru/feeds/movies-serials/world-screen/">
+<svg viewBox="0 0 1200 270" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#533265"/><stop offset=".47" stop-color="#eb7666"/><stop offset=".7" stop-color="#ffb965"/><stop offset="1" stop-color="#602c52"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#ed8a71"/><stop offset="1" stop-color="#352749"/></linearGradient>
+<path id="pine" d="M0 0l-6 18 3-1-8 15 5-2-9 17 13-3v10h4V44l13 3-9-17 5 2-8-15 3 1Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v270H0z"/>
+<circle cx="982" cy="106" r="67" fill="#ffdc90"/><circle cx="982" cy="106" r="84" fill="#ffdd8a" opacity=".14"/>
+<path fill="#a55364" d="M500 180l202-115 73 51 39-10 87 49 47-20 41 22 107-73 104 70v68H500z"/>
+<path fill="#683956" d="M500 70l135-31 172 106 29-8 98 43 114-36 62-44 90-26v112H500z"/>
+<path fill="url(#sea)" d="M0 179h1200v91H0z"/>
+<path stroke="#ffe0a2" stroke-width="3" opacity=".7" d="M937 183h86m-79 7h65m-45 8h52m-77 9h54m-26 13h40m-60 12h26"/>
+<g fill="#382442"><path d="M0 0h505l232 135 126 36 52 23H0zm1200 90-157 89-47 8h204z"/></g>
+<g fill="#19182b"><path d="M0 90l696 63 146 55 95 19-90 9 140 34H0zm1200 39-91 51-53 31 39 5-91 37-54 17h250z"/>
+<use href="#pine" transform="translate(1140 69) scale(2.4)"/><use href="#pine" transform="translate(1180 18) scale(3.2)"/><use href="#pine" transform="translate(1108 126) scale(1.45)"/><use href="#pine" transform="translate(784 126) scale(1.5)"/><use href="#pine" transform="translate(813 152)"/><use href="#pine" transform="translate(1078 166) scale(.8)"/>
+</g></svg>
+<small>RUTUBE · ПОДБОРКА</small><h1>Зарубежное<br>кино и сериалы</h1><span class="cta">▶　Открыть каталог</span>
+</a>
+<nav aria-label="Разделы"></nav>
+<div id="grid"></div><p id="empty" hidden>Нажми ☆ на карточке, чтобы сохранить её на этом устройстве.</p>
+<footer>Видео открывается на сайте кинотеатра. Выбирай бесплатные позиции: возможны реклама и ограничения по региону.</footer>
+<dialog><h2>Как смотреть</h2>
+<p>Выбери каталог, затем фильм или серию. Если сайт просит оплату или карту, вернись назад и выбери другой фильм.</p>
+<p>На телевизоре: стрелки и Enter для выбора, мышь для сайтов. В режиме приставки Alt + Home возвращает в «Кинозал», Alt + F4 закрывает окно.</p>
+<p>На Samsung: меню браузера → «Добавить на главный экран». На iPad: Safari → «Поделиться» → «На экран Домой».</p>
+<button id="close">Понятно</button></dialog>
+</main>
+<script>
+const $=s=>document.querySelector(s), grid=$('#grid');
+const cards=[
+ ['RUTUBE','Фильмы по жанрам','https://rutube.ru/feeds/movies-serials/kino/','Фильмы','#193959','#88cfff'],
+ ['Смотрим','Российские сериалы','https://smotrim.ru/serials','Сериалы','#422552','#e2aaff'],
+ ['Иви','Бесплатное кино','https://www.ivi.ru/collections/besplatnoe-kino','Фильмы','#552237','#ff94b1'],
+ ['PREMIER','Бесплатные фильмы, сериалы и шоу','https://premier.one/collections/smotrite-besplatno','Фильмы Сериалы','#433924','#ffd772'],
+ ['Мосфильм','Классика кино','https://www.mosfilm.ru/cinema/','Фильмы','#17403d','#82e2c6'],
+ ['Смотрим · ТВ','Прямой эфир телеканалов','https://smotrim.ru/live','Эфир','#283567','#acbcff'],
+ ['Смотрим','Художественные фильмы','https://smotrim.ru/movie','Фильмы','#422552','#e2aaff'],
+ ['RUTUBE','Зарубежное кино и сериалы','https://rutube.ru/feeds/movies-serials/world-screen/','Фильмы Сериалы','#193959','#88cfff']
+];
+let stars=new Set(), section='Все';
+try{stars=new Set(JSON.parse(localStorage.getItem('stars')||'[]'))}catch{}
+function draw(){
+ grid.replaceChildren();
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===section));
+ for(const [name,desc,url,tags,tone,ink] of cards){
+  if(section==='Избранное'?!stars.has(url):section!=='Все'&&!tags.includes(section))continue;
+  const el=document.createElement('article');
+  el.style.cssText=`--tone:${tone};--ink:${ink}`;
+  el.innerHTML=`<a href="${url}"><strong>${name}</strong><span>${desc} ↗</span></a><button aria-label="Избранное: ${desc}"></button>`;
+  const b=el.lastElementChild;
+  function update(){b.textContent=stars.has(url)?'★':'☆';b.setAttribute('aria-pressed',stars.has(url))}
+  update();b.onclick=()=>{
+   if(stars.has(url))stars.delete(url);else stars.add(url);
+   try{localStorage.setItem('stars',JSON.stringify([...stars]))}catch{}
+   if(section==='Избранное'){draw();$('nav [aria-pressed=true]').focus()}else update()
+  };
+  grid.append(el)
+ }
+ $('#empty').hidden=!!grid.children.length
+}
+for(const name of ['Все','Фильмы','Сериалы','Эфир','Избранное']){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{section=name;draw()};$('nav').append(b)
+}
+draw();
+const clock=()=>$('time').textContent=new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'});
+clock();setInterval(clock,15000);
+$('#info').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close();
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||$('dialog').open||!e.key.startsWith('Arrow'))return;
+ e.preventDefault();
+ const cur=document.activeElement;
+ if(!cur.matches('a,button'))return $('.hero').focus();
+ const horiz=['ArrowLeft','ArrowRight'].includes(e.key),sign=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;
+ function center(el){const r=el.getBoundingClientRect();return horiz?[r.x+r.width/2,r.y+r.height/2]:[r.y+r.height/2,r.x+r.width/2]}
+ const [x,y]=center(cur);let best,score=Infinity;
+ for(const b of document.querySelectorAll('a,button')){
+  if(!b.offsetWidth)continue;
+  const [u,v]=center(b),d=(u-x)*sign,s=d+Math.abs(v-y)*2;
+  if(d>4&&s<score&&(!horiz||Math.abs(v-y)<cur.offsetHeight*.8)){best=b;score=s}
+ }
+ if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest'})}
+};
+</script>
+</html>
